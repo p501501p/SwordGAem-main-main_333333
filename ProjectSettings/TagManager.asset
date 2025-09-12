@@ -54,5 +54,8 @@ TagManager:
   - name: EnemyAttack
     uniqueID: 2945656171
     locked: 0
+  - name: UI
+    uniqueID: 3442442773
+    locked: 0
   m_RenderingLayers:
   - Default

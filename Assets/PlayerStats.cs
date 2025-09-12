@@ -6,11 +6,14 @@ public class PlayerStats : MonoBehaviour
     public float Health;
     private bool CanTakeDamage = true;
     private Animator animator;
+    public LogicScript logicScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Health = MaxHealth;
         animator = GetComponentInParent<Animator>();
+        logicScript = Object.FindFirstObjectByType<LogicScript>();
+        logicScript.UpdateplayerUI(Health);
     }
 
     // Update is called once per frame
@@ -23,6 +26,7 @@ public class PlayerStats : MonoBehaviour
         if (!CanTakeDamage)
             return;     
         Health -= Damage;
+        logicScript.UpdateplayerUI(Health);
         if (Health <= 0)
         {
             animator.SetBool("Death",true);
